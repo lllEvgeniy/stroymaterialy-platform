@@ -1,0 +1,261 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Industrial Modern Color Palette */
+  --background: 0 0% 98%;
+  --foreground: 220 13% 18%;
+  --card: 0 0% 100%;
+  --card-foreground: 220 13% 18%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 13% 18%;
+  
+  /* Primary - Deep Steel Blue */
+  --primary: 220 70% 50%;
+  --primary-foreground: 0 0% 100%;
+  
+  /* Secondary - Warm Gray */
+  --secondary: 220 14% 96%;
+  --secondary-foreground: 220 13% 18%;
+  
+  /* Muted - Cool Gray */
+  --muted: 220 14% 96%;
+  --muted-foreground: 220 9% 46%;
+  
+  /* Accent - Construction Orange */
+  --accent: 25 95% 53%;
+  --accent-foreground: 0 0% 100%;
+  
+  /* Destructive - Safety Red */
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  
+  /* Border - Subtle Gray */
+  --border: 220 13% 91%;
+  --input: 220 13% 91%;
+  --ring: 220 70% 50%;
+  
+  /* Chart Colors - Construction Theme */
+  --chart-1: 220 70% 50%;  /* Steel Blue */
+  --chart-2: 25 95% 53%;    /* Construction Orange */
+  --chart-3: 160 84% 39%;   /* Safety Green */
+  --chart-4: 45 93% 47%;    /* Warning Yellow */
+  --chart-5: 0 84% 60%;     /* Safety Red */
+  
+  /* Sidebar */
+  --sidebar: 220 14% 96%;
+  --sidebar-foreground: 220 13% 18%;
+  --sidebar-primary: 220 70% 50%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 220 14% 96%;
+  --sidebar-accent-foreground: 220 13% 18%;
+  --sidebar-border: 220 13% 91%;
+  --sidebar-ring: 220 70% 50%;
+  --sidebar-background: 220 14% 96%;
+  
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  /* Border Radius - Modern */
+  --radius: 0.75rem;
+  
+  /* Shadows - Industrial */
+  --shadow-2xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-xs: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  
+  /* Tracking */
+  --tracking-normal: -0.025em;
+  --spacing: 0.25rem;
+}
+
+.dark {
+  --background: 220 13% 18%;
+  --foreground: 0 0% 98%;
+  --card: 220 13% 22%;
+  --card-foreground: 0 0% 98%;
+  --popover: 220 13% 22%;
+  --popover-foreground: 0 0% 98%;
+  --primary: 220 70% 60%;
+  --primary-foreground: 220 13% 18%;
+  --secondary: 220 13% 26%;
+  --secondary-foreground: 0 0% 98%;
+  --muted: 220 13% 26%;
+  --muted-foreground: 220 9% 64%;
+  --accent: 25 95% 63%;
+  --accent-foreground: 220 13% 18%;
+  --destructive: 0 84% 70%;
+  --destructive-foreground: 220 13% 18%;
+  --border: 220 13% 26%;
+  --input: 220 13% 26%;
+  --ring: 220 70% 60%;
+  --chart-1: 220 70% 60%;
+  --chart-2: 25 95% 63%;
+  --chart-3: 160 84% 49%;
+  --chart-4: 45 93% 57%;
+  --chart-5: 0 84% 70%;
+  --sidebar: 220 13% 26%;
+  --sidebar-foreground: 0 0% 98%;
+  --sidebar-primary: 220 70% 60%;
+  --sidebar-primary-foreground: 220 13% 18%;
+  --sidebar-accent: 220 13% 26%;
+  --sidebar-accent-foreground: 0 0% 98%;
+  --sidebar-border: 220 13% 26%;
+  --sidebar-ring: 220 70% 60%;
+  --sidebar-background: 220 13% 26%;
+}
+
+/* Custom Styles for Construction Theme */
+@layer base {
+  body {
+    letter-spacing: var(--tracking-normal);
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  /* Industrial Typography */
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  
+  /* Construction-themed gradients */
+  .bg-gradient-industrial {
+    background: linear-gradient(135deg, hsl(220 70% 50%) 0%, hsl(25 95% 53%) 100%);
+  }
+  
+  .bg-gradient-steel {
+    background: linear-gradient(135deg, hsl(220 70% 50%) 0%, hsl(220 60% 40%) 100%);
+  }
+  
+  .bg-gradient-warm {
+    background: linear-gradient(135deg, hsl(25 95% 53%) 0%, hsl(45 93% 47%) 100%);
+  }
+}
+
+@layer components {
+  /* Industrial Card Styles */
+  .card-industrial {
+    @apply bg-card border border-border rounded-lg shadow-sm;
+    backdrop-filter: blur(10px);
+  }
+  
+  .card-industrial:hover {
+    @apply shadow-md transition-shadow duration-300;
+  }
+  
+  /* Construction Button Styles */
+  .btn-industrial {
+    @apply bg-primary text-primary-foreground font-semibold px-6 py-3 rounded-lg;
+    @apply hover:bg-primary/90 transition-all duration-200;
+    @apply shadow-sm hover:shadow-md;
+  }
+  
+  .btn-industrial-outline {
+    @apply border-2 border-primary text-primary font-semibold px-6 py-3 rounded-lg;
+    @apply hover:bg-primary hover:text-primary-foreground transition-all duration-200;
+    @apply shadow-sm hover:shadow-md;
+  }
+  
+  /* Safety-themed badges */
+  .badge-safety {
+    @apply bg-chart-3 text-white font-medium px-3 py-1 rounded-full text-sm;
+  }
+  
+  .badge-warning {
+    @apply bg-chart-4 text-black font-medium px-3 py-1 rounded-full text-sm;
+  }
+  
+  .badge-danger {
+    @apply bg-chart-5 text-white font-medium px-3 py-1 rounded-full text-sm;
+  }
+  
+  /* Industrial Navigation */
+  .nav-industrial {
+    @apply bg-card/80 backdrop-blur-md border-b border-border;
+  }
+  
+  /* Construction-themed loading */
+  .loading-industrial {
+    @apply animate-spin rounded-full border-4 border-primary/20 border-t-primary;
+  }
+  
+  /* Material-themed icons */
+  .icon-material {
+    @apply text-primary;
+  }
+  
+  .icon-safety {
+    @apply text-chart-3;
+  }
+  
+  .icon-warning {
+    @apply text-chart-4;
+  }
+}
+
+@layer utilities {
+  /* Text utilities */
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  /* Industrial spacing */
+  .space-industrial > * + * {
+    margin-top: 1.5rem;
+  }
+  
+  /* Construction-themed animations */
+  .animate-construction {
+    animation: construction-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  @keyframes construction-pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.8;
+    }
+  }
+  
+  /* Line clamp utilities */
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+  }
+}
+
+/* Custom scrollbar for industrial theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
